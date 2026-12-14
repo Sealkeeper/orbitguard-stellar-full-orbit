@@ -1,0 +1,15 @@
+# Secrets & Testnet ephemeral keys (NEVER commit)
+keys/
+*.key
+*.secret
+*.pem
+.env
+.env.*
+
+# Build artifacts & dependencies
+target/
+node_modules/
+artifacts/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,16 @@
+[package]
+name = "orbitguard"
+version = "0.1.0"
+edition = "2021"
+description = "OrbitGuard: Dual-key delegated SAC policy vault for autonomous AI agents on Stellar Soroban"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OrbitGuard — Soroban Dual-Key AI Agent Policy Vault &amp; HTTP 402 Console</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='28'%3EOG%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">OG</div>
+          <div>
+            <h1>OrbitGuard Control Plane</h1>
+            <p>Stellar Soroban Dual-Key SAC Policy Vault &amp; HTTP 402 Metered Micro-Payment Console</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span id="rpc-status-pill" class="pill"><span class="dot"></span>Connecting Testnet RPC…</span>
+          <button id="btn-refresh-rpc" type="button">Refresh Live Ledger</button>
+          <a id="btn-demo-video" class="btn btn-primary" href="./demo.html">
+            Watch HD Demo
+          </a>
+          <a
+            class="btn"
+            href="https://github.com/Sealkeeper/orbitguard-stellar-full-orbit"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Repo
+          </a>
+        </div>
+      </header>
+
+      <!-- Live KPI Strip -->
+      <section class="grid-kpi" aria-label="Live Stellar Testnet Telemetry">
+        <article class="card">
+          <div class="kpi-label">Live Testnet Ledger</div>
+          <div id="kpi-ledger" class="kpi-value">—</div>
+          <div id="kpi-protocol" class="kpi-sub">Querying soroban-testnet.stellar.org…</div>
+        </article>
+        <article class="card">
+          <div class="kpi-label">Vault SAC Balance</div>
+          <div id="kpi-balance" class="kpi-value">—</div>
+          <div id="kpi-spent" class="kpi-sub">Loading on-chain snapshot…</div>
+        </article>
+        <article class="card">
+          <div class="kpi-label">Sliding Window Budget</div>
+          <div id="kpi-window" class="kpi-value">—</div>
+          <div id="kpi-window-sub" class="kpi-sub">Per-tx &amp; ledger-window caps</div>
+        </article>
+        <article class="card">
+          <div class="kpi-label">Kill Switch Status</div>
+          <div id="kpi-killswitch" class="kpi-value">—</div>
+          <div id="kpi-expiry" class="kpi-sub">Owner-only instant circuit breaker</div>
+        </article>
+      </section>
+
+      <!-- Wallet + Interactive Workbench -->
+      <section class="grid-2">
+        <!-- Left: Wallet & Judge 1-Click Friendbot -->
+        <article class="card">
+          <div class="card-header">
+            <h2>1. Judge Wallet &amp; 1-Click Friendbot Sandbox</h2>
+            <span class="pill ok">Zero-Cost Testnet</span>
+          </div>
+          <p class="kpi-sub" style="margin-top: 0; margin-bottom: 12px;">
+            Connect Freighter Wallet for native Stellar signing, or spawn an ephemeral Friendbot-funded Testnet account in one click with zero browser extensions.
+          </p>
+          <div class="top-actions" style="margin-bottom: 10px;">
+            <button id="btn-freighter" class="btn-primary" type="button">Connect Freighter Wallet</button>
+            <button id="btn-friendbot" class="btn-emerald" type="button">Judge 1-Click Friendbot Account</button>
+          </div>
+          <div id="wallet-notice" class="notice">
+            Ready. Click <strong>Connect Freighter Wallet</strong> or <strong>Judge 1-Click Friendbot Account</strong> to verify live Stellar Testnet access.
+          </div>
+
+          <div style="margin-top: 16px;">
+            <div class="kpi-label">Deployed Soroban Vault Identity</div>
+            <div class="kv-list">
+              <div class="kv-row">
+                <span class="kv-key">Contract ID (Stellar Testnet)</span>
+                <span id="meta-contract" class="mono">Loading…</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Owner Key (Policy Admin &amp; Kill Switch)</span>
+                <span id="meta-owner" class="mono">Loading…</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Agent Key (Strictly Limited Spender, Owner != Agent)</span>
+                <span id="meta-agent" class="mono">Loading…</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">Approved Vendor Allowlist</span>
+                <span id="meta-vendor" class="mono">Loading…</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right: Interactive Adversarial & HTTP 402 Workbench -->
+        <article class="card">
+          <div class="card-header">
+            <h2>2. Interactive HTTP 402 &amp; Prompt-Injection Guardrails</h2>
+            <span id="sim-badge" class="pill ok">ACTIVE</span>
+          </div>
+
+          <div class="budget-meta">
+            <span id="budget-label">Window Usage: —</span>
+            <span id="sim-ledger-label" class="mono">Sim Ledger: —</span>
+          </div>
+          <div
+            id="budget-track"
+            class="progress-track"
+            role="progressbar"
+            aria-label="Sliding window budget utilization"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="budget-bar" class="progress-fill"></div>
+          </div>
+
+          <div class="sim-actions">
+            <button id="btn-sim-402" class="btn-emerald" type="button">
+              HTTP 402 Metered Call (-0.5 XLM)
+            </button>
+            <button id="btn-sim-inject" class="btn-rose" type="button">
+              Prompt Injection -&gt; Attacker (2 XLM)
+            </button>
+            <button id="btn-sim-overcap" class="btn-amber" type="button">
+              Exceed Per-Tx Cap (6 XLM &gt; 5 XLM)
+            </button>
+            <button id="btn-sim-escalate" class="btn-rose" type="button">
+              Rogue Agent: update_policy / unfreeze
+            </button>
+            <button id="btn-sim-freeze" class="btn-amber" type="button">
+              Toggle Owner Kill Switch (Freeze)
+            </button>
+            <button id="btn-sim-advance" type="button">
+              Advance +120 Ledgers (Window Reset)
+            </button>
+          </div>
+          <div style="display: flex; justify-content: flex-end; margin-bottom: 10px;">
+            <button id="btn-sim-reset" type="button" style="font-size: 0.78rem; padding: 6px 10px;">
+              Reset Simulator to Live On-Chain Snapshot
+            </button>
+          </div>
+
+          <div id="sim-terminal" class="terminal" aria-live="polite"></div>
+        </article>
+      </section>
+
+      <!-- Live On-Chain Proof Ledger -->
+      <section class="card">
+        <div class="card-header">
+          <h2>3. Verifiable Stellar Testnet Dual-Keypair Proof Receipts</h2>
+          <a id="explorer-contract-link" class="pill" href="#" target="_blank" rel="noopener noreferrer">
+            Inspect on Stellar Expert -&gt;
+          </a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Scenario</th>
+                <th>Actor</th>
+                <th>Deterministic Outcome</th>
+                <th>On-Chain TX / VM Proof</th>
+                <th>Ledger</th>
+              </tr>
+            </thead>
+            <tbody id="receipts-tbody">
+              <tr>
+                <td colspan="6" class="kpi-sub">Loading verified Testnet receipts…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>OrbitGuard — Built for DoraHacks Stellar Hacks: Full Orbit (Soroban Protocol 30 / wasm32v1-none)</span>
+        <span>Zero private keys exposed &bull; Live Testnet RPC: <code>https://soroban-testnet.stellar.org</code></span>
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
