@@ -1,0 +1,178 @@
+{
+  "generatedAt": "2026-12-14T16:09:01.470Z",
+  "network": "Stellar Testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "contractId": "CCLETSIYKWJCAFUETXYRGR4TQLPRSLYG2YGJCCUD7J4YO545OSHQWQHR",
+  "contractExplorerUrl": "https://stellar.expert/explorer/testnet/contract/CCLETSIYKWJCAFUETXYRGR4TQLPRSLYG2YGJCCUD7J4YO545OSHQWQHR",
+  "xlmSacContractId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "wasmHash": "a8540dbecb69875b6027dd38a905b94487fb14c96115117144c545c4595c9427",
+  "wasmBytes": 15511,
+  "uploadTx": {
+    "hash": "8c369acfd23ee66d285735590a1a851bf3424011b6b90b33953efa23591e6ac9",
+    "ledger": 6248166,
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/8c369acfd23ee66d285735590a1a851bf3424011b6b90b33953efa23591e6ac9"
+  },
+  "deployTx": {
+    "hash": "f5af244e434f1b1bda000a929fcb73e4781c74018c685ff2b7de40e6cb0f8573",
+    "ledger": 6248167,
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/f5af244e434f1b1bda000a929fcb73e4781c74018c685ff2b7de40e6cb0f8573"
+  },
+  "actors": {
+    "owner": "GAN7TLCZCE5PV6ZHAFOBYLBUULLAJ3LJDXQLGJ5YOFUF43NK4BYVYTUB",
+    "agent": "GAI4RZPYRU7DJVXKGGCUTSNDMG5WO7XBIB553ATSVRYZSDQ5UFVE2E2E",
+    "vendor": "GDYZU7MS4BXYXS27U2ZTKHYF2M4IUI36ERNRMADRSP4QR6QZ7CE4ATFE",
+    "attacker": "GAWP5TZEF4PIMXWWV2633RHYCEYFPP74XK7BXCR3VUXOX2DQ2IOWGSII"
+  },
+  "proofs": [
+    {
+      "id": "1A",
+      "title": "Initialize Dual-Key Policy Vault (Owner != Agent)",
+      "actor": "Owner",
+      "outcome": "CONFIRMED (max 5 XLM/tx, 10 XLM / 120 ledgers)",
+      "txHash": "0530163179949a55d20499c0d30ce909553a1a9f5e28e7cf7a7dc5a50c89f682",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/0530163179949a55d20499c0d30ce909553a1a9f5e28e7cf7a7dc5a50c89f682",
+      "ledger": 6248168
+    },
+    {
+      "id": "1B",
+      "title": "Deposit 40 XLM into Vault via Native XLM SAC",
+      "actor": "Owner",
+      "outcome": "CONFIRMED (Vault Balance = 40 XLM)",
+      "txHash": "af70c06894699d5b5b2e4be6e7a06f1f1dbb622fa3f1d5ef6c69aca324248ea7",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/af70c06894699d5b5b2e4be6e7a06f1f1dbb622fa3f1d5ef6c69aca324248ea7",
+      "ledger": 6248169
+    },
+    {
+      "id": "2",
+      "title": "Authorized Agent HTTP 402 Spend (3 XLM -> ApprovedVendor)",
+      "actor": "Agent",
+      "outcome": "CONFIRMED (Vendor received +3 XLM)",
+      "txHash": "10a24a0399628c2ab2cee206af49f7c1200ffde9ab204eff9f6fbabfa6adba79",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/10a24a0399628c2ab2cee206af49f7c1200ffde9ab204eff9f6fbabfa6adba79",
+      "ledger": 6248170
+    },
+    {
+      "id": "3",
+      "title": "Prompt Injection Spend (2 XLM -> Unapproved Attacker)",
+      "actor": "Agent (Compromised)",
+      "outcome": "BLOCKED — RecipientNotAllowed (0 XLM lost)",
+      "txHash": null,
+      "errorCode": 8,
+      "errorName": "RecipientNotAllowed",
+      "ledger": 6248170
+    },
+    {
+      "id": "4A",
+      "title": "Over Per-Transaction Cap (6 XLM > 5 XLM max_per_tx)",
+      "actor": "Agent",
+      "outcome": "BLOCKED — PerTxCapExceeded",
+      "txHash": null,
+      "errorCode": 9,
+      "errorName": "PerTxCapExceeded",
+      "ledger": 6248170
+    },
+    {
+      "id": "4B",
+      "title": "Second Authorized Spend (4 XLM -> window_spent = 7/10 XLM)",
+      "actor": "Agent",
+      "outcome": "CONFIRMED (3 XLM remaining in window)",
+      "txHash": "daacae721ff1bd10b14ca062e87f8841738c7b4a30369253605a2f9db60d851d",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/daacae721ff1bd10b14ca062e87f8841738c7b4a30369253605a2f9db60d851d",
+      "ledger": 6248172
+    },
+    {
+      "id": "4C",
+      "title": "Sliding Window Breach (7 + 4 = 11 XLM > 10 XLM cap)",
+      "actor": "Agent",
+      "outcome": "BLOCKED — WindowCapExceeded",
+      "txHash": null,
+      "errorCode": 10,
+      "errorName": "WindowCapExceeded",
+      "ledger": 6248172
+    },
+    {
+      "id": "5A",
+      "title": "Agent Privilege Escalation (update_policy to allow Attacker)",
+      "actor": "Agent (Rogue)",
+      "outcome": "BLOCKED — Unauthorized (Owner-only)",
+      "txHash": null,
+      "errorCode": 12,
+      "errorName": "Unauthorized",
+      "ledger": 6248172
+    },
+    {
+      "id": "5B",
+      "title": "Agent Privilege Escalation (Attempt Owner-Only unfreeze)",
+      "actor": "Agent (Rogue)",
+      "outcome": "BLOCKED — Unauthorized (Owner-only)",
+      "txHash": null,
+      "errorCode": 12,
+      "errorName": "Unauthorized",
+      "ledger": 6248172
+    },
+    {
+      "id": "6A",
+      "title": "Owner Activates Instant Kill Switch (freeze)",
+      "actor": "Owner",
+      "outcome": "CONFIRMED (Vault Frozen = true)",
+      "txHash": "6769e70a5bffa124514ae8913653e019ecbf38c235b8eac4ceee4ff11414ce5b",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/6769e70a5bffa124514ae8913653e019ecbf38c235b8eac4ceee4ff11414ce5b",
+      "ledger": 6248174
+    },
+    {
+      "id": "6B",
+      "title": "Agent Spend Attempt While Kill Switch Active",
+      "actor": "Agent",
+      "outcome": "BLOCKED — VaultFrozen",
+      "txHash": null,
+      "errorCode": 6,
+      "errorName": "VaultFrozen",
+      "ledger": 6248174
+    },
+    {
+      "id": "6C",
+      "title": "Owner Lifts Kill Switch (unfreeze)",
+      "actor": "Owner",
+      "outcome": "CONFIRMED (Vault Frozen = false)",
+      "txHash": "4b5f61d95561b2276796ead2e8a60bb35b8f2e137aa8b6e8e26ac7bbc2273f78",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4b5f61d95561b2276796ead2e8a60bb35b8f2e137aa8b6e8e26ac7bbc2273f78",
+      "ledger": 6248176
+    },
+    {
+      "id": "6D",
+      "title": "Post-Recovery Authorized Agent Spend (1 XLM -> ApprovedVendor)",
+      "actor": "Agent",
+      "outcome": "CONFIRMED (Total Spent = 8 XLM, Remaining = 2 XLM)",
+      "txHash": "510fc51e2db53a66b1d795ea45abcc8c70ec9de158db0855da06c2aa4081781b",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/510fc51e2db53a66b1d795ea45abcc8c70ec9de158db0855da06c2aa4081781b",
+      "ledger": 6248177
+    }
+  ],
+  "finalSnapshot": {
+    "config": {
+      "agent": "GAI4RZPYRU7DJVXKGGCUTSNDMG5WO7XBIB553ATSVRYZSDQ5UFVE2E2E",
+      "frozen": false,
+      "owner": "GAN7TLCZCE5PV6ZHAFOBYLBUULLAJ3LJDXQLGJ5YOFUF43NK4BYVYTUB",
+      "token": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+    },
+    "current_ledger": 6248177,
+    "policy": {
+      "allowlist": [
+        "GDYZU7MS4BXYXS27U2ZTKHYF2M4IUI36ERNRMADRSP4QR6QZ7CE4ATFE"
+      ],
+      "expires_at_ledger": 6748167,
+      "max_per_tx": "50000000",
+      "window_cap": "100000000",
+      "window_ledgers": 120
+    },
+    "state": {
+      "total_spent": "80000000",
+      "tx_count": "3",
+      "window_spent": "80000000",
+      "window_start_ledger": 6248168
+    },
+    "vault_balance": "320000000",
+    "window_remaining": "20000000"
+  }
+}
